@@ -149,50 +149,166 @@
     }, 5000);
   }
   function home() {
-    document.title = 'learn/ai · Free interactive courses in AI, machine learning, LLMs & computer science';
-    if (!getCourse(featuredId)) featuredId = featured[0] && featured[0].id;
+    document.title = 'learn/ai — Computer science, made understandable';
+    const totalLessons = courses.reduce((n, c) => n + c.lessons.length, 0);
+    const totalLabs = courses.reduce((n, c) => n + c.lessons.reduce((x, l) => x + labTasks(l) + (l.lab && !labTasks(l) ? 1 : 0), 0), 0);
+    const totalQuestions = courses.reduce((n, c) => n + c.lessons.reduce((x, l) => x + (l.quiz || []).length, 0), 0);
+    const completed = courses.reduce((n, c) => n + countDone(c), 0);
     const started = courses.filter(c => countDone(c) > 0 || (P.last && P.last.startsWith(c.id + '/')));
+    const lastCourse = P.last ? courses.find(c => P.last.startsWith(c.id + '/')) : null;
+    const nextCourse = lastCourse || (started.length ? started.slice().sort((a, b) => pct(b) - pct(a))[0] : (getCourse('python') || courses[0]));
+    const nextLesson = nextCourse ? (nextCourse.lessons.find(l => !isDone(nextCourse, l)) || nextCourse.lessons[0]) : null;
+    const scheduled = window.LearningEngine ? window.LearningEngine.due(courses, true) : [];
+    const due = scheduled.filter(x => x.due);
+    const paths = PATHS.filter(p => pathCourses(p).length);
+    const firstFeatured = featured.find(c => c && c.id === 'machine-learning') || featured[0] || nextCourse;
+    const courseMark = c => esc(c.symbol || (c.short || c.title).slice(0, 2));
+    const coursesWithDone = courses.filter(c => countDone(c) > 0).length;
+    const nextLabel = started.length ? 'Continue your progress' : 'A good place to begin';
     app.innerHTML = `
-    <section class="hero"><div class="container hero-grid">
-      <div><span class="eyebrow">Free · Project-based · Runs in your browser</span>
-        <h1>Learn <span class="rot-wrap"><span class="rot" id="hero-rot" style="--rc:${featured[0] ? featured[0].accent : 'var(--accent)'}">${esc(featured[0] ? featured[0].short : 'AI')}</span></span><br>by <em>building</em> it.</h1>
-        <p class="lead">From SQL to shipping LLMs: concise lessons, live simulations, and auto-graded labs on real Python, scikit-learn and SQLite. No sign-up, no installs.</p>
-        <div class="hero-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="What do you want to learn? Try “joins” or “agents”" value="${esc(query)}" aria-label="Search courses"></div>
-        <div class="learn-hero-links"><a class="btn sm" href="#/my-learning">My learning dashboard →</a><a class="btn sm" href="#/review">Spaced review →</a></div>
-        <div class="hero-stats"><div><b>${courses.length}</b><span>courses</span></div><div><b>${courses.reduce((a, c) => a + c.lessons.length, 0)}</b><span>lessons</span></div><div><b>${courses.reduce((a, c) => a + c.lessons.reduce((x, l) => x + labTasks(l) + (l.lab ? (labTasks(l) ? 0 : 1) : 0), 0), 0)}</b><span>hands-on labs</span></div></div>
-      </div>
-      ${featured.length ? `<div class="feature-wrap">
-        ${featured.length > 1 ? `<div class="feature-tabs" role="tablist" aria-label="Featured courses">${featured.map(c => `<button type="button" role="tab" data-feature="${c.id}" aria-selected="${c.id === featuredId}" class="${c.id === featuredId ? 'on' : ''}" style="${courseVars(c)}"><i class="ft-dot"></i>${esc(c.tabLabel || c.short || c.title)}</button>`).join('')}</div>` : ''}
-        <div id="feature-slot" role="tabpanel">${featureCard(getCourse(featuredId))}</div></div>` : ''}
-    </div></section>
-    ${pathsSection()}
-    ${started.length ? `<section class="container section-sm"><h2 class="h2">Continue learning</h2><div class="continue">${started.map(c => { const next = c.lessons.find(l => !isDone(c, l)) || c.lessons[0]; return `<a class="cont-card" href="${lessonURL(c, next)}" style="${courseVars(c)}">${ring(pct(c))}<div><small>${esc(c.short || c.title)}</small><b>${esc(next.title)}</b></div><span>→</span></a>`; }).join('')}</div></section>` : ''}
-    <section class="container section" id="courses">
-      <div class="sec-head"><div><span class="kicker">Course catalog</span><h2 class="h2">Explore courses</h2></div>
-      <div class="chips" role="group" aria-label="Filter courses">${CATS.map(([v, t]) => `<button type="button" class="chip ${v === cat ? 'on' : ''}" data-cat="${v}" aria-pressed="${v === cat}">${t}</button>`).join('')}</div></div>
-      <div class="grid" id="grid"></div>
-    </section>
-    ${window.PROMPT_LIBRARY ? `<section class="container section-sm"><a class="pl-promo" href="#/prompts" style="${window.PROMPT_COURSE ? courseVars(window.PROMPT_COURSE) : ''}"><div><span class="kicker">New · free</span><h2>The Prompt Library</h2><p>${window.PROMPT_LIBRARY.prompts.length} ready-to-use prompt templates across ${window.PROMPT_LIBRARY.cats.length} categories: job search, email, teaching, studying, code, marketing, images and more. Fill in the blanks and copy.</p><span class="btn primary">Browse prompts →</span></div><div class="pl-promo-cards">${window.PROMPT_LIBRARY.cats.slice(0, 8).map(c => `<span>${c[1]} ${esc(c[2])}</span>`).join('')}</div></a></section>` : ''}
-    <section class="how"><div class="container">
-      <span class="kicker">How it works</span><h2 class="h2">Every lesson is a mini-lab</h2>
-      <div class="how-grid">
-        <div><span class="how-n">1</span><h3>Learn the concept</h3><p>Concise explanations organized like a textbook chapter, with key terms you can review.</p></div>
-        <div><span class="how-n">2</span><h3>Play with it</h3><p>Interactive diagrams and simulations: build ER diagrams, step through normalization, cause a lost update.</p></div>
-        <div><span class="how-n">3</span><h3>Code in the lab</h3><p>A real SQLite or Python runtime sits beside every lesson. Run code and get your answer checked automatically.</p></div>
-        <div><span class="how-n">4</span><h3>Check yourself</h3><p>Quick quizzes with explanations. Progress is saved in your browser.</p></div>
-      </div></div></section>
-    <section class="container section-sm about-block" id="about"><span class="kicker">About</span><h2 class="h2">Created by <a href="https://raja21068.github.io/raja/" target="_blank" rel="noopener">Dr. Rajesh Kumar</a></h2>
-      <p>learn/ai is a free, independent learning site made by <b>Dr. Rajesh Kumar</b>, a postdoctoral researcher in AI at Beihang University (Hangzhou). See the <a href="https://raja21068.github.io/raja/" target="_blank" rel="noopener">academic portfolio</a> for research, publications and collaboration. The lessons are original; the open-source material it builds on is credited, with licences, on the <a href="#/practice/sources">Sources &amp; licences</a> page. Found a mistake or have an idea? <a href="https://github.com/raja21068" target="_blank" rel="noopener noreferrer">Reach out on GitHub</a>.</p></section>
-    ${base.resources && base.resources.length ? `<section class="container section" id="resources"><span class="kicker">Open library</span><h2 class="h2">More free resources</h2><div class="res-grid">${base.resources.map(r => `<a class="res" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><span class="pill">${esc(r.kind)}</span><h3>${esc(r.name)}</h3><p>${esc(r.description)}</p><span class="res-link">GitHub ↗</span></a>`).join('')}</div>
-      <div class="kit"><div><h3>Take it offline</h3><p>Starter kit: Jupyter notebooks, Python scripts and slide decks for the AI courses.</p></div><a class="btn" href="downloads/starter-pack.zip" download>↓ Download starter kit</a></div></section>` : ''}`;
+      <div class="home-shell">
+        <a class="home-announce" href="#/foundations"><span class="home-announce-tag">NEW</span><span>44-lesson path: computer science and Python foundations</span><b>Open Foundations →</b></a>
+        <section class="home-hero">
+          <div class="home-hero-copy">
+            <div class="home-eyebrow"><span class="home-eyebrow-dot"></span> FREE COMPUTER SCIENCE EDUCATION</div>
+            <h1>Understand the idea.<br><em>Build the skill.</em></h1>
+            <p class="home-hero-lead">A hands-on learning space for computer science, programming and AI. Learn the principles, explore them visually, write code and solve problems independently.</p>
+            <div class="home-hero-actions">
+              <a class="home-btn home-btn-primary" href="${nextCourse && nextLesson ? (started.length ? lessonURL(nextCourse, nextLesson) : courseURL(nextCourse)) : '#/'}">${started.length ? 'Continue learning' : 'Explore the first course'} <span aria-hidden="true">↗</span></a>
+              <a class="home-btn home-btn-secondary" href="#/diagnostic/${esc(nextCourse ? nextCourse.id : 'python')}">Find my starting point</a>
+            </div>
+            <div class="home-hero-proof"><span><i>✓</i> Free to use</span><span><i>⌁</i> No account required</span><span><i>◷</i> Learn at your pace</span></div>
+          </div>
+          <div class="home-hero-visual" aria-label="Illustration of an interactive coding lesson">
+            <div class="home-visual-orbit orbit-a"></div><div class="home-visual-orbit orbit-b"></div>
+            <div class="home-code-window">
+              <div class="home-window-bar"><span></span><span></span><span></span><b>lesson.py</b><i>PYTHON</i></div>
+              <div class="home-code-lines">
+                <div><small>01</small><code><i>def</i> learn(concept):</code></div>
+                <div><small>02</small><code>&nbsp;&nbsp;understand = <b>explore</b>(concept)</code></div>
+                <div><small>03</small><code>&nbsp;&nbsp;practice(understand)</code></div>
+                <div><small>04</small><code>&nbsp;&nbsp;<i>return</i> build_something()</code></div>
+              </div>
+              <div class="home-code-result"><span>✓</span><div><b>Concept understood</b><small>Now try it yourself</small></div><em>READY</em></div>
+            </div>
+            <div class="home-float-card home-float-recall"><span class="home-float-icon">↻</span><div><b>Remember more</b><small>Recall · Review · Apply</small></div></div>
+            <div class="home-float-card home-float-visual"><span class="home-float-bars"><i></i><i></i><i></i><i></i><i></i></span><div><b>See how it works</b><small>Interactive explanations</small></div></div>
+            <span class="home-visual-star star-one">✳</span><span class="home-visual-star star-two">✦</span>
+          </div>
+        </section>
+
+        <section class="home-metrics" aria-label="Learning library statistics">
+          <div><strong>${courses.length}</strong><span>Structured courses</span></div>
+          <div><strong>${totalLessons}</strong><span>Lessons to explore</span></div>
+          <div><strong>${totalLabs}+</strong><span>Hands-on lab activities</span></div>
+          <div><strong>${totalQuestions}</strong><span>Knowledge-check questions</span></div>
+          <div class="home-metrics-note"><span class="home-metrics-dot"></span> Progress saved on this device</div>
+        </section>
+
+        <section class="home-section home-next-section">
+          <div class="home-section-heading">
+            <div><span class="home-kicker">YOUR LEARNING SPACE</span><h2>${started.length ? 'Pick up where you left off.' : 'Start with one clear step.'}</h2><p>${started.length ? 'Continue from your most recently opened course.' : 'No need to plan the whole journey. Begin with a short lesson and build from there.'}</p></div>
+            <a class="home-heading-link" href="#/my-learning">Open learning dashboard <span>↗</span></a>
+          </div>
+          <div class="home-next-grid">
+            <article class="home-next-card">
+              <div class="home-next-top"><span class="home-status-label">${started.length ? 'IN PROGRESS' : 'RECOMMENDED START'}</span><span class="home-step-label">YOUR NEXT LESSON</span></div>
+              <div class="home-next-main">
+                <div class="home-next-mark">${nextCourse ? courseMark(nextCourse) : 'CS'}</div>
+                <div class="home-next-copy"><small>${esc(nextCourse ? (nextCourse.short || nextCourse.title) : 'Computer science')}</small><h3>${esc(nextLesson ? nextLesson.title : 'Choose a course')}</h3><p>${esc(nextLesson ? (nextLesson.goal || nextLesson.subtitle || 'Build understanding through practice.') : 'Explore the course library to choose a topic.')}</p></div>
+              </div>
+              <div class="home-next-bottom"><span>◷ ${nextLesson ? (nextLesson.minutes || 5) + ' min lesson' : 'Self-paced learning'}</span><a href="${nextCourse && nextLesson ? lessonURL(nextCourse, nextLesson) : '#/'}">${started.length ? 'Continue lesson' : 'Open course'} <b>→</b></a></div>
+            </article>
+            <article class="home-review-card">
+              <div class="home-review-top"><span class="home-review-icon">↻</span><span class="home-status-label home-status-light">MEMORY &amp; RETENTION</span></div>
+              <h3>Bring earlier ideas back.</h3>
+              <p>Short retrieval sessions help you revisit concepts after the lesson, rather than relying on recognition alone.</p>
+              <div class="home-review-count"><strong>${due.length}</strong><span>topics ready to review</span></div>
+              <a href="#/review">Open your review queue <b>→</b></a>
+            </article>
+          </div>
+          <article class="home-done-card">
+            <div><span class="home-status-label">WHAT YOU'VE COMPLETED</span><p><strong>${completed}</strong> of ${totalLessons} lessons</p></div>
+            <div class="home-done-progress"><progress max="${totalLessons}" value="${completed}" aria-label="Lessons completed"></progress><small>${completed ? `Across ${coursesWithDone} ${coursesWithDone === 1 ? 'course' : 'courses'}. Review them later to check what you remember.` : 'Nothing yet. Finish a lesson and it will be counted here.'}</small></div>
+            <a href="#/my-learning">See your record <b>→</b></a>
+          </article>
+          <div class="home-plan-links"><a href="#/diagnostic/${esc(nextCourse ? nextCourse.id : 'python')}"><span>◎</span><div><b>Check your starting point</b><small>Try a short, low-stakes placement check</small></div><i>↗</i></a><a href="#/my-learning"><span>▥</span><div><b>See your learning record</b><small>Completed lessons, practice and review schedule</small></div><i>↗</i></a><a href="#/review"><span>↻</span><div><b>Strengthen what you know</b><small>Retrieve concepts you've studied before</small></div><i>↗</i></a></div>
+        </section>
+
+        <section class="home-section">
+          <div class="home-section-heading">
+            <div><span class="home-kicker">CHOOSE A DIRECTION</span><h2>Where do you want to go?</h2><p>Follow a sequence of connected courses instead of jumping between unrelated tutorials.</p></div>
+            <span class="home-section-aside">LEARNING PATHS</span>
+          </div>
+          <div class="home-path-grid">${paths.map((p, i) => {
+            const cs = pathCourses(p);
+            const total = cs.reduce((n, c) => n + c.lessons.length, 0);
+            return `<a class="home-path-card home-path-${i + 1}" href="#/path/${p.id}">
+              <div class="home-path-top"><span>PATH 0${i + 1}</span><b>↗</b></div>
+              <div class="home-path-icon">${p.icon}</div>
+              <h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p>
+              <div class="home-path-meta"><span>${cs.length} courses</span><span>${total} lessons</span></div>
+            </a>`;
+          }).join('')}</div>
+        </section>
+
+        ${started.length ? `<section class="home-section home-progress-section"><div class="home-section-heading"><div><span class="home-kicker">YOUR MOMENTUM</span><h2>Courses you've started</h2><p>Continue a course or revisit a topic you have already covered.</p></div></div><div class="home-progress-grid">${started.slice(0, 4).map(c => {
+          const l = c.lessons.find(x => !isDone(c, x)) || c.lessons[0];
+          return `<a class="home-progress-card" href="${lessonURL(c, l)}"><span class="home-progress-mark" style="--course-accent:${c.accent}">${courseMark(c)}</span><span class="home-progress-copy"><b>${esc(c.short || c.title)}</b><small>${esc(l.title)}</small><span class="home-progress-track"><i style="width:${pct(c)}%;--course-accent:${c.accent}"></i></span></span><strong>${pct(c)}%</strong></a>`;
+        }).join('')}</div></section>` : ''}
+
+        <section class="home-section home-catalog-section" id="courses">
+          <div class="home-section-heading">
+            <div><span class="home-kicker">THE COURSE LIBRARY</span><h2>Explore computer science.</h2><p>Start with fundamentals, then move into AI, systems, algorithms and research-oriented topics.</p></div>
+            <span class="home-section-aside">${courses.length} COURSES IN THE LIBRARY</span>
+          </div>
+          <div class="home-catalog-tools">
+            <label class="home-search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search courses, concepts or skills…" value="${esc(query)}" aria-label="Search courses, concepts or skills"></label>
+            <div class="home-filters" role="group" aria-label="Filter courses">${CATS.map(([v, t]) => `<button type="button" class="${v === cat ? 'on' : ''}" data-cat="${v}" aria-pressed="${v === cat}">${t}</button>`).join('')}</div>
+          </div>
+          <div class="grid home-course-grid" id="grid"></div>
+        </section>
+
+        <section class="home-learning-method">
+          <div class="home-method-intro"><span class="home-kicker">A BETTER WAY TO LEARN</span><h2>Not just content.<br><em>Practice that builds understanding.</em></h2><p>Good learning requires more than watching and reading. The site combines explanations, interactive demonstrations, coding practice and recall so you can work with ideas—not just recognize them.</p><a href="#/practice">Explore the practice hub <b>↗</b></a></div>
+          <div class="home-method-steps">
+            <article><span>01</span><div><b>Understand</b><p>Start with a clear explanation, key terms and a worked example.</p></div><i>◉</i></article>
+            <article><span>02</span><div><b>Visualize</b><p>Explore diagrams, simulations and interactive demonstrations.</p></div><i>⌁</i></article>
+            <article><span>03</span><div><b>Practice</b><p>Predict outputs, write code, debug errors and solve problems.</p></div><i>⌘</i></article>
+            <article><span>04</span><div><b>Recall</b><p>Return to earlier concepts with quizzes and scheduled review.</p></div><i>↻</i></article>
+          </div>
+        </section>
+
+        <section class="home-section home-workbench-section">
+          <div class="home-section-heading"><div><span class="home-kicker">THE WORKBENCH</span><h2>Learn by doing.</h2><p>Open the tools that help you experiment with computer science concepts.</p></div></div>
+          <div class="home-workbench-grid">
+            <a href="#/practice"><span class="home-tool-symbol">⌘</span><b>Practice hub</b><small>Quizzes, coding labs and notebooks</small><i>↗</i></a>
+            <a href="#/visualize"><span class="home-tool-symbol">◉</span><b>Visualization lab</b><small>Interactive diagrams and simulations</small><i>↗</i></a>
+            <a href="#/books"><span class="home-tool-symbol">▤</span><b>Textbook library</b><small>Chapter guides, figures and references</small><i>↗</i></a>
+            <a href="#/videos"><span class="home-tool-symbol">▷</span><b>Video library</b><small>Curated visual explanations</small><i>↗</i></a>
+            <a href="#/studio"><span class="home-tool-symbol">⌬</span><b>Interactive lab studio</b><small>Experiment with larger systems and models</small><i>↗</i></a>
+            <a href="#/prompts"><span class="home-tool-symbol">✳</span><b>Prompt library</b><small>Reusable prompts for learning and work</small><i>↗</i></a>
+            <a href="downloads/starter-pack.zip" download><span class="home-tool-symbol">↓</span><b>Download starter kit</b><small>Notebooks, scripts and course materials</small><i>↓</i></a>
+          </div>
+        </section>
+
+        <section class="container section-sm about-block" id="about">
+          <div><span class="home-kicker">ABOUT THIS PROJECT</span><h2>Created by <a href="https://github.com/raja21068" target="_blank" rel="noopener">Rajesh Kumar</a></h2></div>
+          <p>learn/ai is a free, independent learning site. Course progress is stored locally in your browser. Original lessons are shared under CC BY 4.0 and code under MIT. Third-party materials are credited on the <a href="#/practice/sources">Sources &amp; licences</a> page. See the <a href="https://raja21068.github.io/raja/" target="_blank" rel="noopener">academic portfolio</a> for research and publications.</p>
+          <a href="https://github.com/raja21068/learn.ai" target="_blank" rel="noopener noreferrer">Explore the source on GitHub ↗</a>
+        </section>
+        ${base.resources && base.resources.length ? `<section class="home-section home-resources-section" id="resources">
+          <div class="home-section-heading"><div><span class="home-kicker">OPEN RESOURCE SHELF</span><h2>More materials to explore.</h2><p>Additional slides and related projects from the open learning library.</p></div><span class="home-section-aside">${base.resources.length} RESOURCES</span></div>
+          <div class="home-resource-grid">${base.resources.map(r => `<a class="home-resource-card" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(r.kind)}</span><b>${esc(r.name)}</b><p>${esc(r.description)}</p><i>Open repository ↗</i></a>`).join('')}</div>
+        </section>` : ''}
+      </div>`;
     drawGrid();
-    startFeatureRotation();
   }
   function drawGrid() {
     const g = document.getElementById('grid'); if (!g) return;
     const q = query.toLowerCase().trim();
     const list = courses.filter(c => (cat === 'all' || c.category === cat) && (!q || [c.title, c.subtitle, c.outcome, ...c.lessons.map(l => l.title + ' ' + l.goal)].join(' ').toLowerCase().includes(q)));
-    g.innerHTML = list.length ? list.map(c => `<a class="card" href="${courseURL(c)}" style="${courseVars(c)}">${art(c)}<div class="card-body"><span class="card-level">${esc(c.level)}</span><h3>${esc(c.title)}</h3><p>${esc(c.subtitle)}</p></div><div class="card-foot"><span>${c.lessons.length} lessons · ${fmtMin(minutes(c))}${c.lessons.some(l=>l.lab) ? (c.lang === 'sql' ? ' · SQL labs' : ' · Python labs') : ' · interactive reading'}</span>${countDone(c) ? `<span class="mini-bar"><i style="width:${pct(c)}%"></i></span>` : ''}</div></a>`).join('') : '<p class="empty">No courses match. Try another keyword.</p>';
+    g.innerHTML = list.length ? list.map(c => `<a class="card" href="${courseURL(c)}" style="${courseVars(c)}">${art(c)}<div class="card-body"><h3>${esc(c.title)}</h3><div class="card-meta"><span class="card-chip level">${esc(c.level)}</span><span class="card-chip">◷ About ${fmtMin(minutes(c))}</span></div><p>${esc(c.subtitle)}</p></div><div class="card-foot"><span>${c.lessons.length} lessons${c.lessons.some(l=>l.lab) ? (c.lang === 'sql' ? ' · SQL labs' : ' · Python labs') : ' · interactive reading'}</span>${countDone(c) ? `<span class="mini-bar"><i style="width:${pct(c)}%"></i></span>` : ''}</div></a>`).join('') : '<p class="empty">No courses match. Try another keyword.</p>';
     document.querySelectorAll('[data-cat]').forEach(b => { b.classList.toggle('on', b.dataset.cat === cat); b.setAttribute('aria-pressed', b.dataset.cat === cat); });
   }
 
@@ -672,6 +788,8 @@
     if (!parts.length) home();
     else if (parts[0] === 'algo-lab') window.AlgorithmDepth.render(app, parts[1]);
     else if (parts[0] === 'studio') window.Phase2UI.render(app, parts[1]);
+    else if (parts[0] === 'foundations') window.FoundationsUI.render(app, parts.slice(1));
+    else if (parts[0] === 'learning-os') window.LearningOS.render(app, parts.slice(1));
     else if (parts[0] === 'my-learning') window.LearningUI.dashboardPage(app, courses, countDone);
     else if (parts[0] === 'diagnostic' && getCourse(parts[1])) window.LearningUI.diagnosticPage(app, getCourse(parts[1]));
     else if (parts[0] === 'review') window.LearningUI.reviewPage(app, courses, parts);

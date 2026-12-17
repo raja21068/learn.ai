@@ -1,10 +1,16 @@
+## New: Computer Science Foundations + Python — V2
+
+Open `#/foundations` for the 44-lesson learning workspace, 44 input-driven simulations, 352 short-answer items, 44 lesson labs, 11 module assignments and four capstone cores. The new review calendar provides scheduled recall and confidence feedback. See [FOUNDATIONS_V2_RELEASE.md](FOUNDATIONS_V2_RELEASE.md) for implementation, benchmark sources, tests and limitations; [FOUNDATIONS_RELEASE.md](FOUNDATIONS_RELEASE.md) documents V1. Existing courses and the original pilot remain available.
+
+[Dashboard](docs/images/foundations-dashboard.png) · [Module assignment](docs/images/foundations-v2-assignment.png) · [Review calendar](docs/images/foundations-v2-calendar.png)
+
 <div align="center">
 
 <img src="docs/images/social-preview.jpg" alt="learn/ai: learn AI by building it" width="860">
 
 # learn/ai
 
-### Learn databases, machine learning, LLMs and AI agents by building them, free, in your browser
+### A hands-on computer science learning space: understand concepts, explore them visually, practise in-browser and revisit what you learn
 
 **Created by [Rajesh Kumar](https://github.com/raja21068)**
 
@@ -33,7 +39,7 @@
 
 ## 🎯 What is this?
 
-A complete learning site that is **just static files**. No server, no database, no account and no install: open it and you can run SQL against a real SQLite database, write Python that is graded by hidden tests, train a neural network, and read illustrated textbook chapters. Your progress is saved in your own browser and nothing is uploaded.
+A complete learning site that is **just static files**. No server, no database, no account and no install: open it and you can run SQL against a real SQLite database, write Python that is checked against supplied test cases (client-side tests are not securely hidden), train a neural network, and read illustrated textbook chapters. Your progress is saved in your own browser and nothing is uploaded.
 
 | | |
 |---|---|
@@ -44,8 +50,14 @@ A complete learning site that is **just static files**. No server, no database, 
 | 📚 **Textbook companions** | 70 guided chapters across seven textbooks, with original explanations, figures and practice. No book text is reproduced. |
 | 🔁 **Remember it** | A learning dashboard, spaced review and evidence-of-understanding pages. |
 
+## ✦ 2026 interface redesign
+
+The site now uses a new responsive learning-workspace design: forest-green and warm-paper colours, updated navigation, a redesigned home page, clearer learning paths, a progress-first starting point, and a consistent visual language across course overviews, lessons, the dashboard, practice tools and textbook pages.
+
+The redesign preserves the existing static architecture and learning content. Progress remains local to the browser; the project does not claim account sync, a general hosted AI tutor, remote sandbox execution, or accredited certification. See [REDESIGN_GUIDE.md](REDESIGN_GUIDE.md) for the scope and capability boundaries.
+
 <div align="center">
-<img src="docs/images/home.jpg" alt="The learn/ai home page" width="860">
+<img src="docs/images/home-redesign.png" alt="The redesigned learn/ai learning workspace" width="860">
 </div>
 
 ## 🚀 Get started
@@ -91,8 +103,8 @@ Then open **http://localhost:8000**. On Windows you can instead **double-click `
 Five courses (AI Agents, Machine Learning, LLM Engineering, Prompt Engineering and Databases) also have a **coach** that gives personalised explanations from your mistakes, and an **evidence** page that records what you can actually show you understand.
 
 <div align="center">
-<img src="docs/images/course.jpg" alt="A course page" width="425">
-<img src="docs/images/lesson-lab.jpg" alt="A lesson with a Python lab" width="425">
+<img src="docs/images/course-redesign.png" alt="The redesigned course overview" width="425">
+<img src="docs/images/lesson-redesign.png" alt="The redesigned lesson workspace with code lab" width="425">
 </div>
 
 ## 📝 Practice hub
@@ -105,7 +117,7 @@ Five courses (AI Agents, Machine Learning, LLM Engineering, Prompt Engineering a
 - **Sources and licences:** a page that states, for each of 31 open-source repositories, whether files were copied or only linked, and why.
 
 <div align="center">
-<img src="docs/images/practice-hub.jpg" alt="The Practice hub" width="425">
+<img src="docs/images/practice-redesign.png" alt="The redesigned Practice hub" width="425">
 <img src="docs/images/coding-lab.jpg" alt="A coding lab" width="425">
 <img src="docs/images/quiz.jpg" alt="A practice quiz question" width="425">
 <img src="docs/images/notebooks.jpg" alt="Notebooks and course texts" width="425">
@@ -120,7 +132,7 @@ Five courses (AI Agents, Machine Learning, LLM Engineering, Prompt Engineering a
 - **TensorFlow Playground**, bundled with the site and running in an iframe, so it does not depend on playground.tensorflow.org.
 
 <div align="center">
-<img src="docs/images/chart-gradient.jpg" alt="Gradient descent chart" width="425">
+<img src="docs/images/visualize-redesign.png" alt="The redesigned Visualization lab" width="425">
 <img src="docs/images/chart-overfit.jpg" alt="Overfitting chart" width="425">
 <img src="docs/images/diagram.jpg" alt="An editable Mermaid diagram" width="425">
 <img src="docs/images/playground.jpg" alt="TensorFlow Playground" width="425">
@@ -136,7 +148,7 @@ Five courses (AI Agents, Machine Learning, LLM Engineering, Prompt Engineering a
 - **Right inside the lessons.** 27 lessons in six courses (Deep Learning, Machine Learning, LLM Engineering, AI Foundations, Statistical Learning, Algorithm Design) carry the video that explains them: a 🎬 badge in the **course outline**, and the video itself inside the **lesson**, beside the lab. Only real matches are linked, for example the backpropagation videos on the multilayer-perceptron lesson and the Fourier transform on the FFT lesson. Each of those courses also has a "start here" strip, and seven textbook chapters show a "Watch" strip too.
 
 <div align="center">
-<img src="docs/images/videos.jpg" alt="The Videos page" width="860">
+<img src="docs/images/videos-redesign.png" alt="The redesigned Videos page" width="860">
 <img src="docs/images/outline-videos.jpg" alt="Videos in the course outline" width="425">
 <img src="docs/images/lesson-video.jpg" alt="Videos inside a lesson, next to the lab" width="425">
 </div>
@@ -148,14 +160,22 @@ Five courses (AI Agents, Machine Learning, LLM Engineering, Prompt Engineering a
 The site never includes a book's text or figures. The chapter pages link to page numbers so you can read the original in **your own** PDF, which stays on your device.
 
 <div align="center">
-<img src="docs/images/textbooks.jpg" alt="The textbook library" width="425">
+<img src="docs/images/books-redesign.png" alt="The redesigned textbook library" width="425">
 <img src="docs/images/textbook-chapter.jpg" alt="A textbook chapter with a visual summary" width="425">
+</div>
+
+## ✳ Prompt Library
+
+`#/prompts`: 100 reusable prompt templates across 16 categories. Search, filter, fill highlighted fields and copy a finished prompt for use in your preferred assistant. The library is a prompt collection, not a hosted AI model.
+
+<div align="center">
+<img src="docs/images/prompts-redesign.png" alt="The redesigned prompt library" width="860">
 </div>
 
 ## 📱 Works on your phone
 
 <div align="center">
-<img src="docs/images/mobile.jpg" alt="The site on a phone" width="260">
+<img src="docs/images/home-mobile-redesign.png" alt="The redesigned learn/ai website on a phone" width="260">
 </div>
 
 The main pages (home, courses, the Practice hub, the Visualization lab and the textbook chapters) are tested at phone width for horizontal overflow, and the diagrams scroll sideways instead of shrinking until they cannot be read.
@@ -211,17 +231,19 @@ The site is checked by Node tests (data, logic, licences) and Playwright browser
 
 ```bash
 # Node suites
-for f in tests/*.test.cjs; do node "$f"; done
+node --test tests/*.test.cjs
 
-# Browser suites (pip install playwright; serve the site first: python -m http.server 8000)
+# Browser suites (pip install playwright)
 export PYTHONUTF8=1
-python tests/course-regression.py     # all courses and lessons render, zero JS errors
+python tests/browser-smoke.py        # redesigned routes, mobile navigation, theme, search and lesson interactions
+python tests/course-regression.py    # all courses and lessons render, zero JS errors
+# For the end-to-end suites, serve the site first: python -m http.server 8000
 python tests/practice-labs.py         # 27 labs: solution passes, starter and 55 wrong variants fail
 python tests/practice-experience.py   # quizzes, labs graded in Pyodide, notebooks, mobile
 python tests/visualize.py             # charts, diagrams, playground and all 70 chapter diagrams
 ```
 
-There are 19 Node suites and 25 Python suites in `tests/` (one of them, `local-reader-smoke.py`, needs PyMuPDF and your own PDF). On Windows set `PYTHONUTF8=1`. Pyodide and fonts come from a CDN, so a dropped connection can fail a lab test; run it again.
+There are 23 Node suites and 25 Python suites in `tests/` (one of them, `local-reader-smoke.py`, needs PyMuPDF and your own PDF). On Windows set `PYTHONUTF8=1`. Pyodide and fonts come from a CDN, so a dropped connection can fail a lab test; run it again.
 
 ## 🔒 Privacy
 
@@ -269,3 +291,7 @@ Run the Node and browser tests before you open a pull request.
 **If this helps you learn, a ⭐ on the repository helps others find it.**
 
 </div>
+
+## Learning OS pilot
+
+Open `#/learning-os` for the research-informed Python learning pilot. See [research and limitations](LEARNING_OS_RESEARCH_AND_ROADMAP.md).

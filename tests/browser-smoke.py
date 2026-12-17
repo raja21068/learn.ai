@@ -53,14 +53,31 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route('https://**', lambda route: route.abort())
     load_site(page)
-    assert page.get_by_text('Explore courses').count() == 1
-    assert page.get_by_text('AI Foundations', exact=True).count() >= 1
+    assert page.locator('.home-hero h1').inner_text().replace('\n', ' ').startswith('Understand the idea.')
+    assert page.get_by_text('Explore computer science.').count() == 1
+    assert page.locator('.home-path-card').count() == 4
+    assert page.locator('#resources .home-resource-card').count() >= 1
+    assert page.locator('.home-workbench-grid a[download]').count() == 1
+    page.screenshot(path=str(ARTIFACTS / 'redesign-home.png'), full_page=True)
+    assert page.get_by_text('Python Essentials', exact=True).count() >= 1
+    assert page.locator('.home-course-grid .card').count() >= 10
     assert page.evaluate('!!window.AI_COURSE && !!window.LearningEngine && !!window.LearningUI')
-    print('PASS home + AI registration')
+    # The course search and category filters still drive the existing catalogue renderer.
+    page.locator('#q').fill('Python')
+    assert page.locator('.home-course-grid .card').count() >= 1
+    assert any('Python' in title for title in page.locator('.home-course-grid .card h3').all_text_contents())
+    page.locator('#q').fill('')
+    before_theme = page.evaluate('getComputedStyle(document.body).backgroundColor')
+    page.evaluate("document.documentElement.dataset.themeActive = 'dark'")
+    after_theme = page.evaluate('getComputedStyle(document.body).backgroundColor')
+    assert before_theme != after_theme, (before_theme, after_theme)
+    page.evaluate("document.documentElement.dataset.themeActive = 'light'")
+    print('PASS home + AI registration + catalogue search + theme tokens')
 
     go(page, 'course/ai-foundations')
     assert page.locator('.c-hero h1').inner_text().startswith('Artificial Intelligence')
     assert page.get_by_text('Take placement check').count() == 1
+    page.screenshot(path=str(ARTIFACTS / 'redesign-course-overview.png'), full_page=True)
     page.screenshot(path=str(ARTIFACTS / 'phase1_course.png'), full_page=False)
     print('PASS AI Foundations course landing')
 
@@ -82,6 +99,7 @@ with sync_playwright() as p:
 
     go(page, 'course/ai-foundations/what-is-ai')
     assert page.locator('[data-widget="aiapproaches"] button').count() >= 4
+    page.screenshot(path=str(ARTIFACTS / 'redesign-lesson-workspace.png'), full_page=False)
     assert page.locator('#practice-challenge input[data-challenge-select]').count() == 4
     for n in [0,1,3]: page.locator(f'#practice-challenge input[value="{n}"]').check()
     page.locator('[data-challenge-check]').first.click()
@@ -160,14 +178,36 @@ with sync_playwright() as p:
     assert 'not due' in page.locator('main').inner_text().lower()
     print('PASS due queue, alternate review question, review persistence')
 
+    # Visual refresh regression: every major static route still renders with its existing content engine.
+    for route, filename in [
+        ('practice', 'practice-redesign.png'),
+        ('visualize', 'visualize-redesign.png'),
+        ('books', 'books-redesign.png'),
+        ('videos', 'videos-redesign.png'),
+        ('prompts', 'prompts-redesign.png'),
+        ('studio', 'studio-redesign.png')
+    ]:
+        go(page, route)
+        rendered = page.locator('#app').inner_text().strip()
+        assert len(rendered) > 100, (route, rendered[:160])
+        page.screenshot(path=str(ARTIFACTS / filename), full_page=False)
+    print('PASS practice, visualization, textbooks, videos, prompts and studio routes')
+
     mobile = browser.new_page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
     mobile.route('https://**', lambda route: route.abort())
     load_site(mobile)
+    assert mobile.locator('.home-hero').is_visible()
+    assert mobile.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'home page overflows horizontally'
+    mobile.screenshot(path=str(ARTIFACTS / 'redesign-home-mobile.png'), full_page=True)
+    mobile.locator('#menu-toggle').click()
+    assert mobile.locator('#mobile-nav').is_visible()
+    assert mobile.locator('#mobile-nav a[data-goto="courses"]').count() == 1
+    mobile.locator('#menu-toggle').click()
     go(mobile, 'my-learning')
     assert mobile.get_by_role('heading', name='My learning').count() == 1
     assert mobile.locator('.learn-metrics').is_visible()
     mobile.screenshot(path=str(ARTIFACTS / 'phase1_mobile.png'), full_page=False)
-    print('PASS narrow viewport')
+    print('PASS responsive home, mobile navigation, dashboard and no horizontal overflow')
     assert not errors, '\n'.join(errors)
     print('PASS no page JavaScript exceptions')
     browser.close()

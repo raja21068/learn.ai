@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict'), os=require('../assets/learning-os.js');
+let s=os.initial(), now=1700000000000;
+assert.equal(os.plan(s,now).next.id,'values');
+assert.equal(os.record(s,'values','predict','7',false,now).correct,true);
+assert.equal(os.record(s,'values','transfer','2',false,now).correct,false);
+assert.equal(os.record(s,'values','transfer','3',false,now+1).correct,false,'first response immutable');
+assert.equal(os.plan(s,now).next.id,'loops');
+assert.throws(()=>os.record(s,'values','review','8',false,now),/not due/);
+assert.equal(os.plan(s,now+os.DAY).due[0].id,'values');
+assert.equal(os.record(s,'values','review','8',false,now+os.DAY).correct,true);
+assert.throws(()=>os.record(s,'values','retention','6',false,now+os.DAY),/not due/);
+assert.equal(os.record(s,'values','retention','6',false,now+30*os.DAY).correct,true);
+assert.throws(()=>os.record(s,'values','retention','6',false,now+31*os.DAY),/not due/);
+assert.equal(os.metrics(s).independent,0);
+assert.equal(os.metrics(s).retentionPassed,1);
+assert.equal(os.correct(os.topics[3].debug,'d["COUNT"]'),false);
+let storage={getItem:()=>null,setItem:(k,v)=>{storage.getItem=()=>v}};assert.equal(os.write(storage,s),true);assert.deepEqual(os.read(storage),s);
+for(const [i,a] of [[0,'x += 1'],[0,'x = 1 + x'],[1,'total = n + total']]) assert.equal(os.correct(os.topics[i].debug,a),true);
+assert.match(os.diagnose('values','predict',' 13 '),/recalculated y/);
+assert.match(os.diagnose('values','predict','999'),/^Check your steps/);
+assert.match(os.diagnose('values','predict','constructor'),/^Check your steps/);
+for(const t of os.topics){const q=os.similar[t.id];assert.equal(os.correct(q,q.a),true);assert.ok(['predict','debug','transfer','review','retention'].every(k=>t[k].q!==q.q),'follow-up must not reveal an assessment item')}
+console.log('PASS learning OS: independent first response, delayed eligibility, prerequisite order, local storage, grading');

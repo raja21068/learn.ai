@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');const E=require('../assets/foundations-engine.js'),D=E.data;
+assert.equal(D.lessons.length,44);assert.equal(D.modules.length,11);assert.equal(D.projects.length,4);assert.equal(new Set([...D.lessons,...D.projects].map(t=>t.id)).size,48);
+const s=E.initial(),now=1700000000000,id='algorithms',t=E.byId[id];
+assert.equal(E.plan(s,now).next.id,id);assert.throws(()=>E.record(s,id,'transfer',t.items.transfer.a,false,3,now),/guided/);
+E.record(s,id,'predict','wrong',false,null,now);assert.equal(E.skill(s,id).items.predict.firstCorrect,false);E.record(s,id,'predict',t.items.predict.a,true,null,now);E.record(s,id,'debug',t.items.debug.a,false,null,now);
+const all=t.lab.cases.map(()=>({passed:true}));assert.throws(()=>E.recordLab(s,id,[]),/Incomplete/);E.recordLab(s,id,all,false,now);
+const attempt=E.record(s,id,'transfer','wrong',false,3,now);assert.equal(attempt.correct,false);assert.equal(E.record(s,id,'transfer',t.items.transfer.a,false,3,now+1).correct,false);assert.equal(E.plan(s,now).next.id,id);assert.equal(E.isReady(s,id),false);
+E.record(s,id,'recover',t.items.recover.a,false,2,now+1);assert.equal(E.isReady(s,id),true);assert.equal(E.plan(s,now).next.id,'values');assert.equal(E.metrics(s,now).firstPasses,0);
+assert.throws(()=>E.record(s,id,'review',t.items.review.a,false,3,now),/not due/);assert.equal(E.plan(s,now+E.DAY).due[0].kind,'review');E.record(s,id,'review','wrong',false,3,now+E.DAY);assert.equal(E.plan(s,now+4*E.DAY).due[0].kind,'revisit');E.markRevisit(s,id,now+4*E.DAY);assert.throws(()=>E.record(s,id,'delay',t.items.delay.a,false,3,now+E.DAY),/not due/);assert.equal(E.metrics(s,now+30*E.DAY).delayEligible,1);E.record(s,id,'delay',t.items.delay.a,false,3,now+30*E.DAY);assert.equal(E.metrics(s,now+30*E.DAY).delayPassed,1);
+assert.equal(E.baseline(s,'values','5',now).correct,true);assert.equal(E.baseline(s,'values','bad',now).correct,true);assert.equal(E.correct({a:'False'},'false'),true);assert.equal(E.correct({a:'A'},'a'),false);
+const p=D.projects.find(t=>t.id==='model-eval');E.recordLab(s,p.id,p.lab.cases.map(()=>({passed:true})),false,now);assert.equal(s.projects[p.id].lab.passed,true);assert.equal(s.skills[p.id],undefined);
+let str;const storage={getItem:()=>str,setItem:(k,v)=>str=v};assert.ok(E.save(storage,s));assert.deepEqual(E.read(storage),s);
+console.log('PASS: curriculum structure, prereq gates, first attempts, recovery, delayed checks, baseline, project separation and persistence');

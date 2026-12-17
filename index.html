@@ -3,21 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free interactive courses by Dr. Rajesh Kumar: AI foundations, machine learning, deep learning, LLM and prompt engineering, AI agents, databases, operating systems, networking, algorithms and statistical learning. Hands-on Python and SQL labs run in your browser, with no sign-up.">
+  <meta name="theme-color" content="#f5f6f0">
+  <meta name="description" content="A free, hands-on computer science learning platform with structured courses, interactive visualizations, coding labs, quizzes, spaced review and a personal learning dashboard.">
   <meta name="author" content="Rajesh Kumar">
   <link rel="author" href="https://github.com/raja21068">
   <link rel="me" href="https://raja21068.github.io/raja/">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "learn/ai", "description": "Free interactive courses by Dr. Rajesh Kumar: AI foundations, machine learning, deep learning, LLM and prompt engineering, AI agents, databases, operating systems, networking, algorithms and statistical learning. Hands-on Python and SQL labs run in your browser, with no sign-up.", "author": {"@type": "Person", "name": "Rajesh Kumar", "url": "https://github.com/raja21068", "honorificPrefix": "Dr.", "sameAs": ["https://github.com/raja21068", "https://raja21068.github.io/raja/", "https://orcid.org/0000-0003-0813-7485"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://raja21068.github.io/learn.ai/", "inLanguage": "en"}</script>
-  <title>learn/ai · Free interactive courses in AI, machine learning, LLMs &amp; computer science</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "learn/ai", "description": "A free, hands-on computer science learning platform with structured courses, interactive visualizations, coding labs, quizzes, spaced review and a personal learning dashboard.", "author": {"@type": "Person", "name": "Rajesh Kumar", "url": "https://github.com/raja21068", "honorificPrefix": "Dr.", "sameAs": ["https://github.com/raja21068", "https://raja21068.github.io/raja/", "https://orcid.org/0000-0003-0813-7485"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://raja21068.github.io/learn.ai/", "inLanguage": "en"}</script>
+  <title>learn/ai — Computer science, made understandable</title>
   <link rel="canonical" href="https://raja21068.github.io/learn.ai/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="learn/ai">
-  <meta property="og:title" content="learn/ai · Free interactive courses in AI, machine learning, LLMs &amp; computer science">
-  <meta property="og:description" content="Free interactive courses by Dr. Rajesh Kumar: AI foundations, machine learning, deep learning, LLM and prompt engineering, AI agents, databases, operating systems, networking, algorithms and statistical learning. Hands-on Python and SQL labs run in your browser, with no sign-up.">
+  <meta property="og:title" content="learn/ai — Computer science, made understandable">
+  <meta property="og:description" content="A free, hands-on computer science learning platform with structured courses, interactive visualizations, coding labs, quizzes, spaced review and a personal learning dashboard.">
   <meta property="og:url" content="https://raja21068.github.io/learn.ai/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="learn/ai · Free interactive courses in AI, machine learning, LLMs &amp; computer science">
-  <meta name="twitter:description" content="Free interactive courses by Dr. Rajesh Kumar: AI foundations, machine learning, deep learning, LLM and prompt engineering, AI agents, databases, operating systems, networking, algorithms and statistical learning. Hands-on Python and SQL labs run in your browser, with no sign-up.">
+  <meta property="og:image" content="https://raja21068.github.io/learn.ai/docs/images/social-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raja21068.github.io/learn.ai/docs/images/social-preview.jpg">
+  <meta name="twitter:title" content="learn/ai — Computer science, made understandable">
+  <meta name="twitter:description" content="A free, hands-on computer science learning platform with structured courses, interactive visualizations, coding labs, quizzes, spaced review and a personal learning dashboard.">
   <script>
     /* Opened by double-clicking index.html? Videos (YouTube Error 153) and a few readers need a web address, so say how to get one. */
     if (location.protocol === 'file:') document.addEventListener('DOMContentLoaded', function () {
@@ -44,7 +47,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/agents.css">
@@ -61,54 +64,72 @@
   <link rel="stylesheet" href="assets/practice.css">
   <link rel="stylesheet" href="assets/visualize.css">
   <link rel="stylesheet" href="assets/videos.css">
+  <link rel="stylesheet" href="assets/redesign.css">
+  <link rel="stylesheet" href="assets/learning-os.css">
+  <link rel="stylesheet" href="assets/foundations.css">
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#/" class="brand" aria-label="learn/ai home">
-        <svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="9" fill="#111a33"/><path d="M10 23V11L17 19L24 11V23" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25.7" cy="9" r="3.2" fill="#e8505b"/></svg>
-        <span>learn<b>/</b>ai</span>
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="#183f34"/><path d="M10 12.5h8.5c3 0 4.5 1.6 4.5 4.2v11H15c-3.3 0-5-1.7-5-4.8z" fill="none" stroke="#f7f8ef" stroke-width="2" stroke-linejoin="round"/><path d="M30 12.5h-5c-2.1 0-3.3 1.2-3.3 3.4v11.8H25c3.3 0 5-1.7 5-4.8z" fill="none" stroke="#c4ed7a" stroke-width="2" stroke-linejoin="round"/><path d="M19.5 18.2h3" stroke="#c4ed7a" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="brand-word"><span class="brand-line">learn<span>/</span>ai</span><small>COMPUTER SCIENCE</small></span>
       </a>
-      <nav class="nav" aria-label="Main">
+      <nav class="nav" aria-label="Main navigation">
         <div class="nav-drop">
-          <button type="button" aria-haspopup="true">Courses <span aria-hidden="true">▾</span></button>
+          <button type="button" aria-haspopup="true">Courses <span aria-hidden="true">⌄</span></button>
           <div class="nav-menu">
-            <a href="#/course/deep-learning"><i style="background:#2563eb"></i><b>Deep Learning</b><small>Tensors to transformers</small></a>
-            <a href="#/course/ai-foundations"><i style="background:#db2777"></i><b>AI Foundations</b><small>Search, reasoning and learning</small></a>
+            <a href="#/course/python"><i style="background:#6d9d4b"></i><b>Python Essentials</b><small>Start with programming</small></a>
+            <a href="#/course/machine-learning"><i style="background:#0b9987"></i><b>Machine Learning</b><small>Learn patterns from data</small></a>
+            <a href="#/course/deep-learning"><i style="background:#2563eb"></i><b>Deep Learning</b><small>Neural networks to transformers</small></a>
             <a href="#/course/llm-engineering"><i style="background:#e8711c"></i><b>LLM Engineering</b><small>Prompt to production</small></a>
-            <a href="#/course/prompt-engineering"><i style="background:#0ea5b7"></i><b>Prompt Engineering</b><small>First prompt to production</small></a>
-            <a href="#/course/machine-learning"><i style="background:#16a37f"></i><b>Machine Learning</b><small>Data to deep learning</small></a>
-            <a href="#/course/ai-agents"><i style="background:#7c5cff"></i><b>AI Agents</b><small>Tools to autonomous teammates</small></a>
-            <a href="#/course/operating-systems"><i style="background:#426ed3"></i><b>Operating Systems</b><small>Processes to Linux</small></a>
-            <a href="#/course/computer-networking"><i style="background:#159589"></i><b>Computer Networking</b><small>Networks to security</small></a>
-            <a href="#/course/algorithm-design"><i style="background:#715aad"></i><b>Algorithm Design</b><small>Proof labs and interactive algorithms</small></a>
-            <a href="#/course/databases"><i style="background:#e8505b"></i><b>Database Systems</b><small>Design, SQL &amp; administration</small></a>
-            <a href="#/" data-goto="courses" class="all">Browse all courses →</a>
+            <a href="#/course/ai-agents"><i style="background:#7c5cff"></i><b>AI Agents</b><small>Tools and agentic systems</small></a>
+            <a href="#/course/databases"><i style="background:#c26a53"></i><b>Database Systems</b><small>Data, SQL and design</small></a>
+            <a href="#/course/algorithm-design"><i style="background:#715aad"></i><b>Algorithm Design</b><small>Reasoning and proof labs</small></a>
+            <a href="#/" data-goto="courses" class="all">Browse the full course library →</a>
           </div>
         </div>
-        <a href="#/practice">Practice</a><a href="#/visualize">Visualize</a><a href="#/videos">Videos</a><a href="#/books">Textbooks</a>
-        <a href="#/studio">Interactive Labs</a>
-        <a href="#/my-learning">My learning</a>
+        <a href="#/practice">Practice</a>
+        <a href="#/visualize">Explore</a>
+        <a href="#/books">Library</a>
+        <a href="#/studio">Labs</a>
+        <a href="#/foundations">Foundations</a><a href="#/my-learning">My learning</a>
         <a href="#/review">Review</a>
-        <a href="#/prompts">Prompt Library <span class="nav-new" style="background:#0ea5b7">100</span></a>
-        <a href="#/course/llm-engineering">LLM Engineering</a>
-        <a href="#/" data-goto="resources">Resources</a>
+        <a href="#/prompts">Prompts</a>
       </nav>
       <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-label="Toggle light/dark theme" title="Toggle light/dark theme"><span class="moon">🌙</span><span class="sun">☀️</span></button>
-      <a class="btn primary sm header-cta" href="#/" data-goto="courses">Start learning</a>
+      <a class="btn primary sm header-cta" href="#/" data-goto="courses">Start learning <span aria-hidden="true">↗</span></a>
       <button type="button" class="icon-btn menu" id="menu-toggle" aria-label="Menu">☰</button>
     </div>
-    <nav class="mobile-nav" id="mobile-nav" hidden><a href="#/" data-goto="courses">Courses</a><a href="#/practice">Practice: quizzes &amp; coding labs</a><a href="#/visualize">Visualization lab</a><a href="#/videos">Videos</a><a href="#/books">Textbooks &amp; figures</a><a href="#/prompts">Prompt Library</a><a href="#/course/prompt-engineering">Prompt Engineering</a><a href="#/course/llm-engineering">LLM Engineering</a><a href="#/course/databases">Database Systems</a><a href="#/course/operating-systems">Operating Systems</a><a href="#/course/computer-networking">Computer Networking</a><a href="#/course/algorithm-design">Algorithm Design</a><a href="#/course/ai-agents">AI Agents</a><a href="#/course/machine-learning">Machine Learning</a><a href="#/course/ai-foundations">AI Foundations</a><a href="#/course/deep-learning">Deep Learning</a><a href="#/studio">Interactive Labs</a><a href="#/my-learning">My learning</a><a href="#/review">Review</a><a href="#/" data-goto="resources">Resources</a></nav>
+    <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile navigation">
+      <span class="mobile-nav-label">LEARN</span>
+      <a href="#/" data-goto="courses">All courses <span>↗</span></a>
+      <a href="#/path/ai-beginner">AI beginner path <span>↗</span></a>
+      <a href="#/path/computer-science">Computer science path <span>↗</span></a>
+      <span class="mobile-nav-label">PRACTISE &amp; EXPLORE</span>
+      <a href="#/practice">Practice hub</a><a href="#/visualize">Visualization lab</a><a href="#/studio">Interactive lab studio</a>
+      <a href="#/books">Textbook library</a><a href="#/videos">Video library</a><a href="#/prompts">Prompt library</a><a href="#/" data-goto="resources">External resources</a>
+      <span class="mobile-nav-label">YOUR PROGRESS</span>
+      <a href="#/foundations">Foundations</a><a href="#/my-learning">My learning dashboard</a><a href="#/review">Spaced review</a>
+    </nav>
   </header>
   <main id="app" tabindex="-1"></main>
   <footer class="footer">
     <div class="container foot">
-      <div><span class="brand-foot">learn<b>/</b>ai</span><p>Free, interactive, hands-on courses.<br>Learn it, play with it, code it.</p></div>
-      <div><strong>Courses</strong><a href="#/course/prompt-engineering">Prompt Engineering</a><a href="#/course/llm-engineering">LLM Engineering</a><a href="#/course/databases">Database Systems</a><a href="#/course/operating-systems">Operating Systems</a><a href="#/course/computer-networking">Computer Networking</a><a href="#/course/algorithm-design">Algorithm Design</a><a href="#/course/ai-agents">AI Agents</a><a href="#/course/machine-learning">Machine Learning</a><a href="#/course/ai-foundations">AI Foundations</a><a href="#/course/deep-learning">Deep Learning</a><a href="#/course/python">Python Essentials</a><a href="#/course/llms">Large Language Models</a><a href="#/course/agents">Agentic AI</a></div>
-      <div><strong>More</strong><a href="#/practice">Practice hub</a><a href="#/visualize">Visualization lab</a><a href="#/videos">Videos</a><a href="#/books">Textbooks &amp; figures</a><a href="#/prompts">Prompt Library</a><a href="#/" data-goto="resources">Resource library</a><a href="downloads/starter-pack.zip" download>Starter kit ↓</a><a href="https://github.com/raja21068" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      <div class="foot-brand-column">
+        <a href="#/" class="brand-foot">learn<span>/</span>ai</a>
+        <p>Computer science, made understandable.<br>Learn the idea. Practise the skill. Build something real.</p>
+        <a class="foot-source-link" href="https://github.com/raja21068/learn.ai" target="_blank" rel="noopener noreferrer">Open-source project ↗</a>
+      </div>
+      <div><strong>Learn</strong><a href="#/" data-goto="courses">All courses</a><a href="#/path/ai-beginner">AI beginner path</a><a href="#/path/ai-engineer">AI engineer path</a><a href="#/path/computer-science">Computer science path</a><a href="#/path/ai-researcher">AI researcher path</a></div>
+      <div><strong>Practise</strong><a href="#/practice">Practice hub</a><a href="#/visualize">Visualization lab</a><a href="#/studio">Interactive lab studio</a><a href="#/review">Spaced review</a><a href="#/foundations">Foundations</a><a href="#/my-learning">My learning</a></div>
+      <div><strong>Explore</strong><a href="#/books">Textbook library</a><a href="#/videos">Video library</a><a href="#/prompts">Prompt library</a><a href="#/" data-goto="resources">External resources</a><a href="#/practice/sources">Sources &amp; licences</a><a href="#/" data-goto="resources">External resources</a><a href="https://raja21068.github.io/raja/" target="_blank" rel="noopener">Creator profile ↗</a></div>
     </div>
-    <div class="container foot-bottom"><span>© 2026 <a href="https://github.com/raja21068" target="_blank" rel="noopener noreferrer">Rajesh Kumar</a> (<a href="https://raja21068.github.io/raja/" target="_blank" rel="noopener">academic portfolio</a>) · learn/ai. Original lessons CC BY 4.0 · code MIT.</span><span>Independent educational resource. No publisher or university affiliation implied.</span></div>
+    <div class="container foot-bottom">
+      <span>© 2026 <a href="https://github.com/raja21068" target="_blank" rel="noopener noreferrer">Rajesh Kumar</a> · learn/ai. Original lessons CC BY 4.0 · code MIT.</span>
+      <span>Independent educational resource. No publisher or university affiliation implied.</span>
+    </div>
   </footer>
   <script src="assets/catalog.js"></script>
   <script src="assets/db-course.js"></script>
@@ -208,6 +229,12 @@
       "assets/chapter-viz-data.js"
     ]
   }</script>
+  <script src="assets/learning-os.js"></script>
+  <script src="assets/foundations-data.js"></script>
+  <script src="assets/foundations-v2-data.js"></script>
+  <script src="assets/foundations-engine.js"></script>
+  <script src="assets/foundations-visuals.js"></script>
+  <script src="assets/foundations-ui.js"></script>
   <script src="assets/app.js"></script>
   <script>
     /* Safety net: a browser holding an older cached app.js (without the on-demand loader) loads every page script as before. */
