@@ -725,3 +725,9 @@ body.in-player .site-header, body.in-player .footer { display: none; }
 [style*="--tb-hue"] { --tb-hue: var(--accent) !important; }
 .yt-ico { color: #1d1f1e !important; }
 .home-progress-track i { background: var(--accent); }
+
+/* offline / backup */
+.backup-box { font-size: 13px; color: var(--muted); }
+.backup-box small { opacity: .8; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--link); text-decoration: underline; cursor: pointer; }
+.is-offline .brand::after { content: " · offline"; font-size: 11px; color: var(--accent); font-weight: 400; }

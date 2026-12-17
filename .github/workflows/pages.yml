@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Publishes the site as it is: it is static files, so there is no build step.
+# Static files plus one small Node build (tools/build.cjs, run by tests/offline-build.test.cjs) that writes course pages, sitemap.xml and sw.js.
 # One-time setup: Settings, Pages, Build and deployment, Source: GitHub Actions.
 on:
   push:
@@ -33,6 +33,9 @@ jobs:
           node tests/foundations-visuals.test.cjs
           node tests/foundations-v2.test.cjs
           python tests/foundations-grading.py
+      - name: Build course pages, sitemap and service worker
+        run: |
+          node tests/offline-build.test.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
