@@ -57,7 +57,7 @@
 .ai-blocks { position: relative; display: flex; gap: 28px; align-items: flex-end; justify-content: center; min-height: 170px; padding-bottom: 10px; }
 .ai-blocks > div { display: flex; flex-direction: column; }
 .ai-blocks span { width: 64px; height: 50px; display: grid; place-items: center; font-size: 22px; font-weight: 800; color: #fff; border-radius: 8px; margin-top: 3px; transition: .3s; }
-.ai-blocks .bA { background: #e8505b; } .ai-blocks .bB { background: #3d6df2; } .ai-blocks .bC { background: #16a37f; }
+.ai-blocks .bA { background: #e8505b; } .ai-blocks .bB { background: #3d6df2; } .ai-blocks .bC { background: #d54f15; }
 .ai-blocks > i { position: absolute; left: 10%; right: 10%; bottom: 4px; height: 6px; border-radius: 4px; background: var(--line-strong); }
 .ai-plan { margin: 0; padding-left: 22px; font-family: var(--mono); font-size: 13px; }
 .ai-plan li { opacity: .45; } .ai-plan li.done { opacity: 1; color: var(--ok); }
