@@ -40,7 +40,7 @@ fs.writeFileSync(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 
 // 3. service worker: precache the app shell, version = hash of the shell files
-const shell = ['./', 'index.html', 'manifest.webmanifest', ...[...index.matchAll(/(?:src|href)="(assets\/[^"#?]+)"/g)].map(m => m[1])].filter((v, i, a) => a.indexOf(v) === i && !/^https?:/.test(v));
+const shell = ['./', 'index.html', 'manifest.webmanifest', 'assets/py-worker.js', 'assets/foundations-worker.js', ...[...index.matchAll(/(?:src|href)="(assets\/[^"#?]+)"/g)].map(m => m[1])].filter((v, i, a) => a.indexOf(v) === i && !/^https?:/.test(v));
 const h = crypto.createHash('sha1');
 for (const f of shell) { const p = path.join(root, f === './' ? 'index.html' : f); if (fs.existsSync(p)) h.update(fs.readFileSync(p)); }
 const ver = h.digest('hex').slice(0, 10);

@@ -659,6 +659,8 @@
   }));
   // Run code (then optional hidden test) in a fresh namespace; returns { ok, out, err }.
   async function runPython(code, test) {
+    const viaWorker = window.PyRunner && window.PyRunner.run(code, test);   // worker with time limit; null when unavailable (file://)
+    if (viaWorker) return viaWorker;
     const py = await loadPy();
     let buf = ''; py.setStdout({ batched: s => buf += s + '\n' }); py.setStderr({ batched: s => buf += s + '\n' });
     await py.loadPackagesFromImports(code + '\n' + (test || ''), { messageCallback: m => window.__pyMsg && window.__pyMsg(m) });
