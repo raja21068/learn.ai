@@ -176,6 +176,7 @@
             <p class="home-hero-lead">A hands-on learning space for computer science, programming and AI. Learn the principles, explore them visually, write code and solve problems independently.</p>
             <div class="home-hero-actions">
               <a class="home-btn home-btn-primary" href="${nextCourse && nextLesson ? (started.length ? lessonURL(nextCourse, nextLesson) : courseURL(nextCourse)) : '#/'}">${started.length ? 'Continue learning' : 'Explore the first course'} <span aria-hidden="true">↗</span></a>
+              <a class="home-btn home-btn-secondary" href="#/plan">Plan my learning</a>
               <a class="home-btn home-btn-secondary" href="#/diagnostic/${esc(nextCourse ? nextCourse.id : 'python')}">Find my starting point</a>
             </div>
             <div class="home-hero-proof"><span><i>✓</i> Free to use</span><span><i>⌁</i> No account required</span><span><i>◷</i> Learn at your pace</span></div>
@@ -799,6 +800,7 @@
     else if (parts[0] === 'videos' && window.VideoLib) window.VideoLib.render(app, parts.slice(1));
     else if (parts[0] === 'visualize' && window.VisualizationLab) window.VisualizationLab.render(app, parts.slice(1));
     else if (parts[0] === 'practice' && window.PracticeHub) window.PracticeHub.render(app, parts.slice(1));
+    else if (parts[0] === 'plan' && window.StudyPlan) window.StudyPlan.render(app, { getCourse, minutes, isDone, countDone, courseURL, lessonURL });
     else if (parts[0] === 'prompts') promptLibraryPage();
     else if (parts[0] === 'path' && PATHS.find(p => p.id === parts[1])) pathPage(PATHS.find(p => p.id === parts[1]));
     else if (parts[0] === 'check' && getCourse(parts[1])) checkPage(getCourse(parts[1]), parts[2] === undefined ? 'final' : parts[2], true);  // arriving at a check always starts a fresh set
