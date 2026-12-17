@@ -46,7 +46,7 @@
   // offline support (needs https or localhost, so it is skipped when opened as a file)
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', () => {
-      const base = document.querySelector('script[src$="assets/offline.js"]').src.replace(/assets\/offline\.js.*$/, '');
+      const base = new URL('./', document.baseURI).href;
       navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(() => {});
     });
   }

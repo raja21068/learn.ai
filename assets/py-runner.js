@@ -5,7 +5,7 @@
   const LIMIT_MS = 10000;
   let w = null, readyP = null, seq = 0, pending = null;
   const spawn = () => {
-    w = new Worker(document.currentScript ? document.currentScript.src.replace(/py-runner\.js.*$/, 'py-worker.js') : 'assets/py-worker.js');
+    w = new Worker(new URL('assets/py-worker.js', document.baseURI).href);
     w.onmessage = e => { const d = e.data;
       if (d.type === 'msg' && window.__pyMsg) window.__pyMsg(d.m);
       else if (d.type === 'started' && pending && pending.id === d.id) pending.start();
@@ -13,7 +13,6 @@
     readyP = new Promise((res, rej) => { const h = e => { if (e.data.type === 'ready') { w.removeEventListener('message', h); res(); } else if (e.data.type === 'done' && e.data.res && !e.data.res.ok && /Could not load/.test(e.data.res.err || '')) { rej(new Error(e.data.res.err)); } }; w.addEventListener('message', h); w.postMessage({ type: 'init' }); });
     readyP.catch(() => { w && w.terminate(); w = null; readyP = null; });
   };
-  const SRC = document.currentScript && document.currentScript.src;
   const supported = () => typeof Worker === 'function' && location.protocol !== 'file:';
   function run(code, test) {
     if (!supported()) return null;

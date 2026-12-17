@@ -36,6 +36,11 @@ jobs:
       - name: Build course pages, sitemap and service worker
         run: |
           node tests/offline-build.test.cjs
+      - name: Bundle and minify for production (the deployed copy only; the repository keeps readable files)
+        run: |
+          npm install --no-save --no-audit --no-fund esbuild
+          node tools/dist.cjs --root "$GITHUB_WORKSPACE"
+          node tools/build.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

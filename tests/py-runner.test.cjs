@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '..'); let fails = 0; const ok = (c, m) => 
     set onmessage(f) { this.om = f; } emit(d) { this.l.slice().forEach(f => f({ data: d })); this.om && this.om({ data: d }); }
     terminate() { this.terminated = true; }
     postMessage(m) { setTimeout(() => { if (m.type === 'init') this.emit({ type: 'ready' }); else { this.emit({ type: 'started', id: m.id }); if (!/hang/.test(m.code)) this.emit({ type: 'done', id: m.id, res: { ok: true, out: 'ran:' + m.code } }); } }, 1); } }
-  const mk = proto => { const w = {}; const ctx = vm.createContext({ window: w, Worker: FakeWorker, document: { currentScript: { src: 'http://x/assets/py-runner.js' } }, location: { protocol: proto }, setTimeout, clearTimeout });
+  const mk = proto => { const w = {}; const ctx = vm.createContext({ window: w, Worker: FakeWorker, document: { baseURI: 'http://x/' }, URL, location: { protocol: proto }, setTimeout, clearTimeout });
     vm.runInContext(fs.readFileSync(path.join(root, 'assets/py-runner.js'), 'utf8').replace('const LIMIT_MS = 10000', 'const LIMIT_MS = 60'), ctx); return w; };
   ok(mk('file:').PyRunner.run('1') === null, 'file:// falls back (returns null)');
   const w = mk('https:'); ok(w.PyRunner.supported(), 'https supported');

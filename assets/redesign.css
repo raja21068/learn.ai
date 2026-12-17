@@ -188,9 +188,9 @@ input:focus, textarea:focus, select:focus { outline: 2px solid color-mix(in srgb
 .home-window-bar i { margin-left: auto; color: #928b7e; font: 800 8px var(--font); letter-spacing: .13em; }
 .home-code-lines { display: grid; gap: 12px; padding: 26px 22px 24px; color: #3f3c36; }
 .home-code-lines > div { display: flex; gap: 16px; align-items: baseline; }
-.home-code-lines small { color: #aea9a0; font: 10px var(--mono); }
+.home-code-lines small { color: #6b655c; font: 10px var(--mono); }
 .home-code-lines code { color: #48453e; font: 11px/1.6 var(--mono); }
-.home-code-lines code i { color: #a35c76; font-style: normal; }
+.home-code-lines code i { color: #a82c22; font-style: normal; }
 .home-code-lines code b { color: #c23528; font-weight: 700; }
 .home-code-result { display: flex; align-items: center; gap: 10px; margin: 0 14px 14px; padding: 12px; border: 1px solid #e4dfd6; border-radius: 8px; background: #f4f0ea; color: #4b4841; }
 .home-code-result > span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e79088; font-size: 12px; }
@@ -787,3 +787,6 @@ body.in-player .site-header, body.in-player .footer { display: none; }
 .tutor-opt { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
 .tutor-opt.right { border-color: #347d54; background: #e5f2e8; color: #1d3a2a; } .tutor-opt.wrong { border-color: var(--accent); background: var(--accent-soft); }
 .tutor-adv { margin-top: 28px; } .tutor-quiz-pick { display: flex; gap: 10px; } .tutor-quiz-pick select { padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; }
+
+/* accessibility: footer link targets at least 24px high */
+.foot a:not(.brand-foot) { display: block; padding: 5px 0; }
