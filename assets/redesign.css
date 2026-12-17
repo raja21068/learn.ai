@@ -717,3 +717,11 @@ body.in-player .site-header, body.in-player .footer { display: none; }
 /* Brand: course art uses the soft brand red on ink */
 .course-art.has-pic { --accent: #e8705f !important; }
 .course-art.has-pic .art-tag { color: #fff; background: #c8372b; }
+
+/* Brand clean-up: remaining blue, purple and green accents follow the brand palette */
+.home-path-4 .home-path-icon { background: #ebe5d6; color: #5e574d; }
+.home-progress-mark { background: var(--accent-soft); color: var(--accent); }
+.studio-shell { --studio-accent: var(--accent) !important; }
+[style*="--tb-hue"] { --tb-hue: var(--accent) !important; }
+.yt-ico { color: #1d1f1e !important; }
+.home-progress-track i { background: var(--accent); }
