@@ -61,7 +61,7 @@
 .ag-step.shown { opacity: 1; transform: none; }
 .ag-step > span { flex: none; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 5px; background: var(--line); color: var(--ink); min-width: 78px; text-align: center; }
 .ag-step.thought > span { background: #8b6cff; color: #fff; }
-.ag-step.action > span { background: #d54f15; color: #fff; }
+.ag-step.action > span { background: #c23528; color: #fff; }
 .ag-step.obs > span { background: #3d6df2; color: #fff; }
 .ag-step.answer > span { background: var(--ok); color: #fff; }
 .ag-step.branch > span { background: #e0861f; color: #fff; }
@@ -174,7 +174,7 @@
 @keyframes feature-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { #feature-slot .feature { animation: none; } }
 .mock-loop { position: relative; width: 62px; height: 62px; margin: 6px auto 0; display: grid; place-items: center; }
-.mock-loop i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#3fb8d4 0 23%, transparent 23% 25%, #1f7fa8 25% 48%, transparent 48% 50%, #d54f15 50% 73%, transparent 73% 75%, #f39a3c 75% 98%, transparent 98%); -webkit-mask: radial-gradient(circle, transparent 55%, #000 56%); mask: radial-gradient(circle, transparent 55%, #000 56%); }
+.mock-loop i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#3fb8d4 0 23%, transparent 23% 25%, #1f7fa8 25% 48%, transparent 48% 50%, #c23528 50% 73%, transparent 73% 75%, #dc5f53 75% 98%, transparent 98%); -webkit-mask: radial-gradient(circle, transparent 55%, #000 56%); mask: radial-gradient(circle, transparent 55%, #000 56%); }
 .mock-loop b { font-size: 20px; }
 @media (max-width: 420px) { .feature-tabs button { padding: 7px 11px; font-size: 13px; } }
 .feature-tabs button { padding: 7px 12px; font-size: 13px; }

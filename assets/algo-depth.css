@@ -19,7 +19,7 @@
 .ad-top small{font-size:11px;color:var(--muted)}
 .ad-top h2{font-size:20px;margin:3px 0 0}
 .ad-top>span{font-size:13px;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800}
-.ad-canvas{background:#fff;color:#21314c;overflow-x:auto;padding:14px 12px}
+.ad-canvas{background:#fff;color:#3a3833;overflow-x:auto;padding:14px 12px}
 .ad-canvas svg{width:100%;min-width:640px;height:auto;display:block}
 .ad-controls{padding:13px 16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:13px}
 .ad-controls input{flex:1;min-width:42px;accent-color:#327aaf;cursor:pointer}
