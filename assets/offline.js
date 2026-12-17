@@ -12,9 +12,9 @@
   };
   const restore = (obj, mode) => {
     if (!obj || obj.app !== 'learn-ai' || !obj.data || typeof obj.data !== 'object') throw new Error('This is not a learn/ai backup file.');
-    let n = 0;
+    let n = 0; window.__learnaiNoLog = true;
     Object.keys(obj.data).forEach(k => { if (!mine(k) || typeof obj.data[k] !== 'string') return; if (mode === 'merge' && localStorage.getItem(k) != null) return; localStorage.setItem(k, obj.data[k]); n++; });
-    return n;
+    window.__learnaiNoLog = false; return n;
   };
   const stamp = () => { try { return JSON.parse(localStorage.getItem(META) || '{}'); } catch (_) { return {}; } };
   const mark = f => { const m = stamp(); m[f] = new Date().toISOString(); localStorage.setItem(META, JSON.stringify(m)); };

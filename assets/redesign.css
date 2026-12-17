@@ -751,3 +751,16 @@ body.in-player .site-header, body.in-player .footer { display: none; }
 .plan-track ul { list-style: none; padding: 0; margin: 0 0 10px; } .plan-track li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
 .plan-track li span { color: var(--muted); font-size: 13px; } .plan-total { margin: 0; }
 @media (max-width: 640px) { .plan-list li { grid-template-columns: 1fr; } .plan-when { text-align: left; } }
+
+/* achievements */
+.ach-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 18px 0; }
+.ach-stats div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; } .ach-stats b { display: block; font: 900 34px var(--head); color: var(--accent); } .ach-stats span { color: var(--muted); font-size: 13px; }
+.ach-dots { display: flex; gap: 6px; margin: 8px 0 14px; } .ach-dots i { width: 22px; height: 22px; border-radius: 6px; background: var(--line); } .ach-dots i.on { background: var(--accent); }
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.ach-badge { background: var(--panel); border: 1px dashed var(--line-strong); border-radius: 12px; padding: 14px; opacity: .6; } .ach-badge.on { opacity: 1; border: 1px solid var(--accent); }
+.ach-badge b, .ach-badge span, .ach-badge em { display: block; } .ach-badge span { color: var(--muted); font-size: 13px; } .ach-badge em { margin-top: 6px; font-size: 12px; color: var(--accent); font-style: normal; font-weight: 700; }
+.ach-records { list-style: none; padding: 0; display: grid; gap: 8px; } .ach-records li { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; }
+.record-card { max-width: 720px; margin: 20px auto; padding: 48px; border: 3px double var(--ink); background: var(--panel); text-align: center; }
+.record-card h1 { font-size: 40px; } .record-name input { font: 700 26px var(--head); text-align: center; border: 0; border-bottom: 1px solid var(--line-strong); background: none; color: var(--ink); width: 70%; }
+.record-note { font-size: 12px; color: var(--muted); max-width: 520px; margin: 18px auto 0; }
+@media print { header, footer, .no-print, .file-banner { display: none !important; } body { background: #fff; } .record-card { border-color: #000; } }

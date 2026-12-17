@@ -801,6 +801,8 @@
     else if (parts[0] === 'visualize' && window.VisualizationLab) window.VisualizationLab.render(app, parts.slice(1));
     else if (parts[0] === 'practice' && window.PracticeHub) window.PracticeHub.render(app, parts.slice(1));
     else if (parts[0] === 'plan' && window.StudyPlan) window.StudyPlan.render(app, { getCourse, minutes, isDone, countDone, courseURL, lessonURL });
+    else if (parts[0] === 'achievements' && window.Achievements) window.Achievements.achievementsPage(app, { courses, countDone });
+    else if (parts[0] === 'record' && window.Achievements) window.Achievements.recordPage(app, { courses, countDone }, parts[1]);
     else if (parts[0] === 'prompts') promptLibraryPage();
     else if (parts[0] === 'path' && PATHS.find(p => p.id === parts[1])) pathPage(PATHS.find(p => p.id === parts[1]));
     else if (parts[0] === 'check' && getCourse(parts[1])) checkPage(getCourse(parts[1]), parts[2] === undefined ? 'final' : parts[2], true);  // arriving at a check always starts a fresh set
