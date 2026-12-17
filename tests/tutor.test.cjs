@@ -1,0 +1,18 @@
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const root = path.resolve(__dirname, '..'); let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } };
+const win = {}; vm.runInContext(fs.readFileSync(path.join(root, 'assets/tutor.js'), 'utf8'), vm.createContext({ window: win, localStorage: {} }));
+const T = win.StudyCoach, cs = require('../tools/load-courses.cjs')(root).filter(c => c.lessons[0].sections), docs = T.buildIndex(cs);
+const top = q => (T.answer(q, docs)[0] || {});
+ok(docs.length > 150, 'indexed lessons: ' + docs.length);
+ok(top('what is overfitting').course.id === 'machine-learning', 'overfitting -> machine-learning');
+ok(top('how does attention work in a transformer').lesson.title.toLowerCase().includes('attention'), 'attention question -> attention lesson');
+ok(top('what is a SQL join').course.id === 'databases', 'SQL join -> databases');
+ok(top('how does an agent use tools').course.id === 'ai-agents', 'agent tools -> ai-agents');
+ok(T.answer('zzqx plugh', docs).length === 0, 'nonsense returns nothing (no invented answer)');
+ok(T.answer('the is a', docs).length === 0, 'only stop-words returns nothing');
+T.answer('what is overfitting', docs).forEach(h => h.sentences.forEach(s => ok(docs.some(d => d.text.includes(s)), 'quoted sentence comes from the lesson text')));
+ok(T.strip('<p>Hi <b>there</b>&nbsp;you</p>') === 'Hi there you', 'strip html');
+const p = T.buildPrompt('q?', T.answer('what is overfitting', docs));
+ok(/only the passages/.test(p) && /\[1\]/.test(p) && /Question: q\?/.test(p), 'model prompt is grounded and carries only passages + question');
+ok(!/key|secret/i.test(p.replace(/hint first/i, '')), 'prompt carries no key material');
+console.log(fails ? 'FAILED ' + fails : 'PASS tutor'); process.exit(fails ? 1 : 0);

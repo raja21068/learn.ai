@@ -808,6 +808,7 @@
     else if (parts[0] === 'projects' && window.Projects) { if (parts[1]) { const pj = window.Projects.all().find(q => q.id === parts[1]); const cc = pj && getCourse(pj.course); window.Projects.projectPage(app, parts[1], cc ? courseURL(cc) : ''); } else window.Projects.listPage(app); }
     else if (parts[0] === 'portfolio' && window.Projects) window.Projects.portfolioPage(app);
     else if (parts[0] === 'sim' && window.Sims) window.Sims.render(app, parts[1]);
+    else if (parts[0] === 'tutor' && window.StudyCoach) window.StudyCoach.render(app, { courses, lessonURL });
     else if (parts[0] === 'prompts') promptLibraryPage();
     else if (parts[0] === 'path' && PATHS.find(p => p.id === parts[1])) pathPage(PATHS.find(p => p.id === parts[1]));
     else if (parts[0] === 'check' && getCourse(parts[1])) checkPage(getCourse(parts[1]), parts[2] === undefined ? 'final' : parts[2], true);  // arriving at a check always starts a fresh set
