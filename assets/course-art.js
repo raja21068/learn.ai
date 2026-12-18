@@ -2,13 +2,13 @@
    (400x200) that draws the subject itself, so a card never shows a bare
    letter code. Structure is white; highlights use the course accent. */
 (function () {
-  const W = 'stroke="#fff" stroke-opacity=".78" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
-  const A = 'stroke="var(--accent)" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
-  const FA = 'fill="var(--accent)"';
-  const FW = 'fill="#fff" fill-opacity=".92"';
-  const FG = 'fill="#fff" fill-opacity=".14"';
+  const W = 'stroke="url(#lg)" stroke-opacity=".95" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+  const A = 'stroke="url(#lg2)" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  const FA = 'fill="url(#lg2)"';
+  const FW = 'fill="#bfe9df" fill-opacity=".9"';
+  const FG = 'fill="#7fd6c6" fill-opacity=".08"';
   const T = (x, y, s, t, extra = '') => `<text x="${x}" y="${y}" font-family="JetBrains Mono,ui-monospace,monospace" font-size="${s}" font-weight="600" ${extra}>${t}</text>`;
-  const svg = body => `<svg class="pic" viewBox="0 28 400 144" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${body}</svg>`;
+  const svg = body => `<svg class="pic" style="overflow:visible" viewBox="0 28 400 144" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f9be0"/><stop offset="1" stop-color="#7fd6a8"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb4f0"/><stop offset="1" stop-color="#8ce6b4"/></linearGradient></defs>${body}</svg>`;
 
   const art = {
     /* Large language model: tokens in, attention across them, next token out */
@@ -53,12 +53,8 @@
       <path d="M60 148L340 52" ${W} stroke-opacity=".5"/>`),
 
     chain: () => svg(`
-      ${[0, 1, 2].map(i => `<rect x="${30 + i * 118}" y="60" width="96" height="80" rx="12" ${FG} ${i === 2 ? A : W}/>
-        ${T(78 + i * 118, 86, 10, 'HASH', 'fill="#fff" fill-opacity=".6" text-anchor="middle" letter-spacing="1.5"')}
-        ${T(78 + i * 118, 106, 13, ['0x3f9a', '0xb2c4', '0x71de'][i], `${FW} text-anchor="middle"`)}
-        <rect x="${48 + i * 118}" y="118" width="60" height="7" rx="3.5" ${FW} fill-opacity=".35"/>`).join('')}
-      <path d="M126 100H148M244 100H266" ${A}/>
-      <path d="M140 94l8 6-8 6M258 94l8 6-8 6" ${A}/>`),
+      ${[[200,52],[140,84],[260,84],[200,100],[140,134],[260,134],[200,160]].map(([x,y],k)=>`<path d="M${x} ${y-16}l15 8v17l-15 8-15-8v-17z M${x-15} ${y-8}l15 8 15-8 M${x} ${y}v17" ${k===3?A:W} stroke-width="2"/>`).join('')}
+      <path d="M200 68V84M155 76L185 92M245 76L215 92M155 92V118M245 92V118M155 142L185 152M245 142L215 152M185 108L155 118M215 108L245 118" ${W} stroke-opacity=".5" stroke-width="1.6"/>`),
 
     db: () => svg(`
       ${[0, 1, 2].map(i => `<path d="M64 ${70 + i * 30}v22c0 9 36 16 80 16s80-7 80-16V${70 + i * 30}" ${FG} ${W}/>`).join('')}
@@ -119,5 +115,19 @@
     'deep-learning': 'dl', 'operating-systems': 'os', 'computer-networking': 'net', 'statistical-learning': 'stat',
     'algorithm-design': 'algo'
   };
-  window.courseArt = c => (art[key[c && c.id]] || (() => ''))();
+  /* one colour family per subject: [ground, line start, line end, highlight] */
+  const pal = {
+    python: ['#0f2a4a', '#ffd24a', '#5aa9ff'], ml: ['#3a1c10', '#ff9a4a', '#ffd27a'], chain: ['#0d2036', '#6f9be0', '#7fd6a8'],
+    llm: ['#1d1740', '#c59bff', '#7fd6ff'], agent: ['#06203a', '#4de1ff', '#8ab4ff'], db: ['#082a3a', '#3ec6e0', '#7fe0a0'],
+    aif: ['#2a1038', '#ff7ad9', '#ffb86b'], prompt: ['#2a1430', '#ffcf5a', '#ff6f91'], dl: ['#4a1f14', '#ff8a5c', '#ffd0b0'],
+    os: ['#0b2a1c', '#6fe07a', '#d6f56a'], net: ['#10223f', '#ff6b5b', '#ffd24a'], stat: ['#1a2340', '#7aa2ff', '#ff9ad0'],
+    algo: ['#12303a', '#ffb347', '#5ad1a0']
+  };
+  window.courseArt = c => {
+    const k = key[c && c.id]; const f = art[k]; if (!f) return '';
+    const [g, a, b] = pal[k] || pal.chain;
+    return f().replace(/#6f9be0/g, a).replace(/#7fd6a8/g, b).replace(/#7fb4f0/g, b).replace(/#8ce6b4/g, a)
+      .replace(/#7fd6c6/g, b).replace(/#bfe9df/g, b)
+      .replace('<defs>', `<rect x="-600" y="-600" width="1600" height="1600" fill="${g}"/><defs>`);
+  };
 })();

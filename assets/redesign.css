@@ -833,3 +833,9 @@ body.in-player .site-header, body.in-player .footer { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme-active="light"]) .c-hero .pill.accent { color: #0f1d1a; } }
 .footer .backup-box small { color: #c9c3b6; font-size: 12px; }
 .home-learning-method h2 em { color: #ef9a8e; }
+
+/* course art: blue-to-green line art on deep navy */
+.course-art.has-pic { overflow: hidden; }
+.course-art .art-tag { background: rgba(255,255,255,.16); color: #fff; }
+.footer .backup-box a, .footer .foot-bottom a { color: #8adbcd; }
+.course-art.has-pic .art-tag { background: rgba(255,255,255,.2) !important; color: #fff !important; backdrop-filter: blur(2px); }
