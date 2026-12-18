@@ -6,7 +6,7 @@
   const A = 'stroke="url(#lg2)" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
   const FA = 'fill="url(#lg2)"';
   const FW = 'fill="#bfe9df" fill-opacity=".9"';
-  const FG = 'fill="#7fd6c6" fill-opacity=".08"';
+  const FG = 'fill="url(#lg)" fill-opacity=".2"';
   const T = (x, y, s, t, extra = '') => `<text x="${x}" y="${y}" font-family="JetBrains Mono,ui-monospace,monospace" font-size="${s}" font-weight="600" ${extra}>${t}</text>`;
   const svg = body => `<svg class="pic" style="overflow:visible" viewBox="0 28 400 144" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f9be0"/><stop offset="1" stop-color="#7fd6a8"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb4f0"/><stop offset="1" stop-color="#8ce6b4"/></linearGradient></defs>${body}</svg>`;
 
@@ -57,13 +57,12 @@
       <path d="M200 68V84M155 76L185 92M245 76L215 92M155 92V118M245 92V118M155 142L185 152M245 142L215 152M185 108L155 118M215 108L245 118" ${W} stroke-opacity=".5" stroke-width="1.6"/>`),
 
     db: () => svg(`
-      ${[0, 1, 2].map(i => `<path d="M64 ${70 + i * 30}v22c0 9 36 16 80 16s80-7 80-16V${70 + i * 30}" ${FG} ${W}/>`).join('')}
-      <ellipse cx="144" cy="70" rx="80" ry="16" ${FG} ${W}/>
-      <ellipse cx="144" cy="70" rx="80" ry="16" ${FA} fill-opacity=".35"/>
-      <rect x="248" y="56" width="108" height="88" rx="10" ${FG} ${W}/>
-      <path d="M248 82H356M248 108H356M284 56V144M320 56V144" ${W} stroke-opacity=".4"/>
-      <rect x="250" y="84" width="34" height="22" ${FA} fill-opacity=".85"/>
-      <path d="M232 100H244" ${A}/>${T(300, 166, 10, 'SELECT *', 'fill="#fff" fill-opacity=".7" text-anchor="middle" letter-spacing="1.5"')}`),
+      ${[0, 1, 2].map(k => { const y = 122 - k * 30; return `<path d="M96 ${y}v26c0 12 34 20 76 20s76-8 76-20v-26z" fill="url(#lg)" fill-opacity="${.55 - k * .1}"/><ellipse cx="172" cy="${y}" rx="76" ry="20" fill="url(#lg2)" fill-opacity="${k === 2 ? .95 : .7}" stroke="#fff" stroke-opacity=".35"/><circle cx="116" cy="${y + 22}" r="3.2" fill="#fff" fill-opacity=".85"/><circle cx="128" cy="${y + 24}" r="3.2" fill="#fff" fill-opacity=".5"/>`; }).join('')}
+      <path d="M262 100H282" ${A} stroke-dasharray="3 5"/>
+      <rect x="288" y="56" width="92" height="88" rx="10" ${FG} fill-opacity=".2" ${W}/>
+      <path d="M288 80H380M288 104H380M318 56V144M349 56V144" ${W} stroke-opacity=".4"/>
+      <rect x="290" y="82" width="26" height="20" rx="3" fill="url(#lg2)"/>
+      ${T(334, 164, 10, 'SELECT *', 'fill="#fff" fill-opacity=".8" text-anchor="middle" letter-spacing="1.5"')}`),
 
     aif: () => svg(`
       <path d="M200 46L128 100M200 46L272 100M128 100L92 160M128 100L164 160M272 100L236 160M272 100L308 160" ${W}/>
@@ -126,8 +125,9 @@
   window.courseArt = c => {
     const k = key[c && c.id]; const f = art[k]; if (!f) return '';
     const [g, a, b] = pal[k] || pal.chain;
-    return f().replace(/#6f9be0/g, a).replace(/#7fd6a8/g, b).replace(/#7fb4f0/g, b).replace(/#8ce6b4/g, a)
+    return f().replace(/url\(#(lg2|lg)\)/g, `url(#$1${k})`).replace(/id="(lg2|lg)"/g, `id="$1${k}"`).replace(/#6f9be0/g, a).replace(/#7fd6a8/g, b).replace(/#7fb4f0/g, b).replace(/#8ce6b4/g, a)
       .replace(/#7fd6c6/g, b).replace(/#bfe9df/g, b)
-      .replace('<defs>', `<rect x="-600" y="-600" width="1600" height="1600" fill="${g}"/><defs>`);
+      .replace('<defs>', `<rect x="-600" y="-600" width="1600" height="1600" fill="${g}"/><defs><radialGradient id="glow${k}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${b}" stop-opacity=".28"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient><pattern id="dots${k}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" fill-opacity=".13"/></pattern><filter id="soft${k}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`)
+      .replace('</defs>', `</defs><rect x="-600" y="-600" width="1600" height="1600" fill="url(#dots${k})"/><ellipse cx="205" cy="100" rx="190" ry="95" fill="url(#glow${k})"/><g filter="url(#soft${k})">`).replace(/<\/svg>$/, '</g></svg>');
   };
 })();
